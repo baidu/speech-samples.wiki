@@ -167,10 +167,10 @@ public class EventManagerFactory {
 | --------    |  --------          | --------   | --------        | --------             |
 | ASR_STOP    | ~                  | ~          | ~               | 停止录音             |
 | ASR_CANCEL  | ~                  | ~          | ~               | 取消识别             |
-| ASR_START   | ~                  | ~          | ~               | 开始一次识别         |
-| ~           | **APP_ID**         | String     | ~               | 开放平台创建应用后分配|
-| ~           | **APP_KEY**        | String     | ~               | 开放平台创建应用后分配|
-| ~           | **SECRET**         | String     | ~               | 开放平台创建应用后分配|
+| ASR_START   | ~                  |  String(JSON结构的字符串）    | ~               | 开始一次识别         |
+| ~           | **APP_ID**         | String     | ~               | 开放平台创建应用后分配，不填写则使用androidManifest.xml中定义的|
+| ~           | **APP_KEY**        | String     | ~               | 开放平台创建应用后分配，不填写则使用androidManifest.xml中定义的|
+| ~           | **SECRET**         | String     | ~               | 开放平台创建应用后分配，不填写则使用androidManifest.xml中定义的|
 | ~           | SAMPLE_RATE        | int        | ~               | 采样率               |
 | ~           | ~                  | ~          | 16000           | ~                    |
 | ~           | ~                  | ~          | ~~8000~~        | 不再支持，请使用16000         |
@@ -179,30 +179,30 @@ public class EventManagerFactory {
 | ~           | SOUND_SUCCESS      | int        | 资源ID        	  | 识别成功的提示音     |
 | ~           | SOUND_ERROR        | int        | 资源ID        	  | 识别出错的提示音     |
 | ~           | SOUND_CANCEL       | int        | 资源ID       	  | 识别取消的提示音     |
-| ~           | IN_FILE            | String     | 文件路径         | 直接识别PCM语音文件  |
+| ~           | IN_FILE            | String     | 文件路径         | 该参数支持设置为：文件系统路径，如：”/sdcard/test/test.pcm”；<br>java资源路径，如：”res:///com/baidu.test/16k_test.pcm”；<br>数据源方法全名，格式如：”#com.test.Factory.create16KInputStream()”（解释：Factory类中存在一个返回InputStream的方法create16kInputStream()），注意：必须以井号开始；方法原型必须为：public static InputStream yourMethod()。 <br>录音文件不要超过3分钟 |
 | ~           | OUT_FILE           | String     | 文件路径         | 保存识别过程产生的录音文件|
-| ~           | VAD_ENDPOINT_TIMEOUT| int       | >=0，0标识长语音（内部接口） | VAD尾点检测时间       |
-| ~           | LANGUAGE           | String     | ~               | 语种                 |
+| ~           | LANGUAGE           | String     | ~               | 语种，离线语法功能只支持中文                 |
 | ~           | ~                  | ~          | cmn-Hans-CN     | 中文普通话           |
-| ~           | ~                  | ~          | sichuan-Hans-CN | 中文四川话（离线暂不支持）|
-| ~           | ~                  | ~          | yue-Hans-CN     | 粤语（离线暂不支持） |
-| ~           | ~                  | ~          | en-GB           | 英语（离线暂不支持） |
-| ~           | NLU                | String     | ~               | 语义解析设置         |
-| ~           | ~                  |            | enable                |          			|
+| ~           | ~                  | ~          | sichuan-Hans-CN | 中文四川话（离线功能不支持））|
+| ~           | ~                  | ~          | yue-Hans-CN     | 粤语（离线功能不支持）|
+| ~           | ~                  | ~          | en-GB           | 英语（离线功能不支持） |
+| ~           | NLU                | String     | ~               | 语义解析设置 <br>语义解析设置，在线使用时，会在识别结果的文本基础上同时输出语义解析的结果（改功能需要在官网的应用里设置“语义解析设置”）。无论网络状况，如果设置grammar参数，会优先输出本地语义结果。        |
+| ~           | ~                  |            | enable                |         |
+| ~           | ~                  |            | enable-all               |     临时结果也会做本地语义解析     |
 | ~           | ~                  |            | disable               |         |
 | ~           | VAD                | String     | ~               |语音活动检测         |
-| ~           | ~                  | ~     		| VAD_MFE         | MFE VAD         |
-| ~           | ~                  | ~     		| VAD_MODEL(默认)  | MODEL VAD         |
-| ~           | ~                  | ~     		| VAD_DNN         | DNN VAD         |
+| ~           | ~                  | ~     		| VAD_MFE         | MFE VAD  ，不常用        |
+| ~           | ~                  | ~     		| VAD_MODEL(默认)  | MODEL VAD  ,推荐使用     |
+| ~           | ~                  | ~     		| VAD_DNN         | DNN VAD  ，不常用        |
 | ~           | ~                  | ~          | search（内部接口）  	  | 搜索模式，适合短句输入         |
 | ~           | ~                  | ~          | input（内部接口）        	  | 输入模式，适合短信、微博内容等长句输入      |
 | ~           | ~                  | ~          | VAD_TOUCH           | 点按模式，相当于关闭语音活动检测，适合按住说话松手停止的场景|
-| ~           | ASR_VAD_RES_FILE_PATH | String  | 文件路径         | 用于支持在线识别的Model VAD模型文件|
-| ~           | ASR_OFFLINE_ENGINE_DAT_FILE_PATH| String     	  | 文件路径        | 用于支持离线识别的模型文件|
-| ~           | ASR_OFFLINE_ENGINE_GRAMMER_FILE_PATH			  | String     | 文件路径        | 用于支持离线识别的语法文件|
-| ~           | ASR_OFFLINE_ENGINE_LICENSE_FILE_PATH  | String    | 文件路径        | 可选，支持离线语音识别的授权文件，下载方式参见[集成指南]，如果不设置，请设置APP_ID将在联网时尝试在线获取|
-| ~           | SLOT_DATA          | String     | JSON字符串       | 用于自定义离线识别，具体格式参见demo|
-| ~           | PROP               | int        | ~               | 垂直领域              |
+| ~           | ASR_VAD_RES_FILE_PATH（内部接口） | String  | 文件路径         | 用于支持在线识别的Model VAD模型文件|
+| ~           | ASR_OFFLINE_ENGINE_DAT_FILE_PATH（内部接口）| String     	  | 文件路径        | 用于支持离线识别的模型文件|
+| ~           | ASR_OFFLINE_ENGINE_GRAMMER_FILE_PATH			  | String     | 文件路径        | 用于支持离线识别的语法文件，离线生效。<br><br>语义解析设置，在线使用时，会在识别结果的文本基础上同时输出语义解析的结果（改功能需要在官网的应用里设置“语义解析设置”）。离线时，如果设置grammar参数，也会输出语义结果。|
+| ~           | ASR_OFFLINE_ENGINE_LICENSE_FILE_PATH  | String    | 文件路径        | 推荐不填写，在联网时会获取自动获取离线正式授权。有特殊原因可用在官网下载临时授权文件，配置此参数。支持android asset目录（如assets:///mylicense.dat) |
+| ~           | SLOT_DATA          | String     | JSON字符串       |离线生效，且与ASR_OFFLINE_ENGINE_GRAMMER_FILE_PATH参数一起使用后生效。用于自定义离线识别，具体格式参见demo|
+| ~           | PROP               | int        | ~               | 垂直领域 ,选择您的领域可略微提高识别率            |
 | ~           | ~                  | ~          | 20000           | 输入      |
 | ~           | ~                  | ~          | 10005（默认）    | 热词                  |
 | ~           | ~                  | ~          | 10060           | 地图     |
@@ -229,7 +229,7 @@ public class EventManagerFactory {
 | ~           | DISABLE_PUNCTUATION| boolean    | ~               | 是否禁用输入法模式自动追加标点符号|
 | ~           | ~                  | ~          | true            | 禁用标点 |
 | ~           | ~                  | ~          | false（默认）    | 不禁用标点 |
-| ~           | CONTACT            | boolean    | ~			      | 是否使用联系人名优化通讯录人名的准确度（需要程序自行调用接口上传）|
+| ~           | CONTACT  (内部接口)| boolean    | ~			      | 是否使用联系人名优化通讯录人名的准确度（需要程序自行调用接口上传）|
 | ~           | ~                  | ~          | true            | 使用联系人名优化通讯录人名的准确度 |
 | ~           | ~                  | ~          | false（默认）    | 不使用联系人名优化通讯录人名的准确度 |
 | ~           | ACCEPT_AUDIO_DATA  | boolean    | ~			      | 是否需要语音音频数据回调|
@@ -237,8 +237,8 @@ public class EventManagerFactory {
 | ~           | ~                  | ~          | false （默认）   | 不需要音频数据回调|
 | ~           | VAD_ENDPOINT_TIMEOUT| int       | ~			      |  是否开启|
 | ~           | ~                  | ~          | 0               | 开启长语音|
-| ~           | ~                  | ~          | 1               | 不开启长语音|
-| ~           | ACCEPT_AUDIO_VOLUME| boolean    | ~			      | 是否需要语音音量数据回调|
+| ~           | ~                  | ~          | （毫秒）          | 不开启长语音。开启VAD尾点检测，即静音判断的毫秒数 |
+| ~           | ACCEPT_AUDIO_VOLUME| boolean    | ~			      | 是否需要语音音量数据回调，开启后有CALLBACK_EVENT_ASR_VOLUME事件回调|
 | ~           | ~                  | ~          | true （默认）     | 需要音量数据回调 |
 | ~           | ~                  | ~          | false           | 不需要音量数据回调 |
 | ~           | URL （内部接口） 	   | String     | ~               | 用于设置服务器地址 |
@@ -252,34 +252,33 @@ public class EventManagerFactory {
 | ~           | DEC_TYPE（内部接口) | int     	| ~               | 用于标识新老服务协议 |
 | ~           | ~             	   | ~     		| 0 (内部接口)     	  | 老服务协议 |
 | ~           | ~             	   | ~     		| 1 （内部接口）	  | 新服务协议 |
-
-| ASR_KWS_LOAD_ENGINE（内部接口）| ~ | String   	| ~               | 加载离线数据模型(注意:在启用离线识别时模型初始化加载一次即可，不用每次识别反复加载)|
-| ASR_KWS_UNLOAD_ENGINE（内部接口）| ~| String  	| ~               | 卸载离线数据模型(注意:如果使用了离线识别请在识别退出时卸载资源)|
+| ASR_KWS_LOAD_ENGINE| ~ | String   	| ~               | 加载离线数据模型(注意:在启用离线功能时模型初始化加载一次即可，不用每次识别反复加载)|
+| ASR_KWS_UNLOAD_ENGINE| ~| String  	| ~               | 卸载离线数据模型(注意:在调用了ASR_KWS_LOAD_ENGINE之后，在不需要识别功能时调用，卸载资源。此时如果需要使用离线功能，需要再次调用ASR_KWS_LOAD_ENGINE)|
 
 
 ### 2.4. 输出参数
 |  事件名     			   | 事件参数            |   类型      |    值           |    描述               |
 | --------    				 | --------           | --------   | --------        | --------              |
 | CALLBACK_EVENT_ASR_READY   | ~                  | ~          | ~               | 引擎准备就绪，可以开始说话|
-| CALLBACK_EVENT_ASR_BEGIN   | ~                  | ~          | ~               | 检测到说话开始        |
-| CALLBACK_EVENT_ASR_AUDIO   | ~                  | ~          | ~               | PCM音频片段 回调          |
+| CALLBACK_EVENT_ASR_BEGIN   | ~                  | ~          | ~               | 检测到说话开始  |
+| CALLBACK_EVENT_ASR_AUDIO   | ~                  | ~          | ~               | PCM音频片段 回调。必须输入ACCEPT_AUDIO_DATA  参数激活     |
 | ~           				 | data               | byte[]     | ~               | PCM音频片段           |
-| CALLBACK_EVENT_ASR_VOLUME  | ~                  | ~          | ~               | 当前音量              |
+| CALLBACK_EVENT_ASR_VOLUME  | ~                  | ~          | ~               | 当前音量回调。必须输入ACCEPT_AUDIO_VOLUME参数激活        |
 | ~           				 | volume             | float      | ~               | 当前音量              |
 | ~           				 | volume-percent     | int        | ~               | 当前音量的相对值（0-100） |
 | CALLBACK_EVENT_ASR_END     | ~                  | ~          | ~               | 检测到说话结束        |
 | CALLBACK_EVENT_ASR_PARTIAL | ~                  | ~          | ~               | 临时识别结果              |
-| ~           				 | results_recognition| ArrayList<String>| ~         | 解析后的识别结果      |
-| ~           				 | origin_result      | String(JSON结构的字符串)| ~  	 | 原始的识别结果，语义相关数据将包含在这里|
-| CALLBACK_EVENT_ASR_FINISH  | ~                  | ~          | ~               | 识别结束(识别正常的结束回调)              |          |
+| ~           				 | results_recognition| ArrayList<String>| ~         | 解析后的识别结果。如无特殊情况，请取第一个结果      |
+| ~           				 | origin_result      | String(JSON结构的字符串)| ~  	 | 原始的识别结果，语义相关数据将包含在这里。需要设置NLU参数为enable-all|
 | CALLBACK_EVENT_ASR_EXIT    | ~                  | ~          | ~               | 识别结束，资源释放            |
+| CALLBACK_EVENT_ASR_FINISH  | ~                  | ~          | ~               | 识别结束(识别正常的结束回调)     | 
 | ~           				 | results_recognition| ArrayList<String>| ~         | 解析后的识别结果      |
 | ~           				 | origin_result      | String(JSON结构的字符串)| ~  	 | 原始的识别结果，语义相关数据将包含在这里|
 | ~           				 | errorDomain        | String     | ~               | 错误分类               |
 | ~           				 | errorCode          | String     | ~               | 错误码                 |
 | ~           				 | errorDesc          | String     | ~               | 错误描述               |
 |CALLBACK_EVENT_ASR_LONG_SPEECH| ~	  | ~ 	   	   | ~    			 | 长语音识别结束			|
-|CALLBACK_EVENT_ASR_CANCEL（内部接口）        | ~	  | ~		   | ~               | 识别已取消(发送asr.cancel事件后会有该回调输出)             |
+|CALLBACK_EVENT_ASR_CANCEL（内部接口）        | ~	  | ~		   | ~               | 识别已取消(发送事件后会有该回调输出) |
 |CALLBACK_EVENT_ASR_LOADED       | ~	  | ~ 		   | ~               | 离线模型加载成功回调             |
 |CALLBACK_EVENT_ASR_UNLOADED     | ~	  | ~		   | ~               | 离线模型卸载成功回调            |
 
@@ -396,26 +395,27 @@ public class EventManagerFactory {
 | 事件名   	  | 事件参数  	| 类型 	   | 值   	  | 描述  	 |
 | -------- 	     |  -------- | -------- | -------- | -------- |
 | WAKEUP_START   | ~         | ~        | ~	    | 打开唤醒|
-| WP_WORDS_FILE  |String|-|唤醒词bin文件路径|
-| WP_DAT_FILEPATH|string|-| 唤醒资源所在路径 |
-| WP_ENGINE_LICENSE_FILE_PATH | string|-| 唤醒功能的授权文件路径，支持android asset目录（如assets:///mylicense.dat)
-| SAMPLE_RATE 	 | int | 16000（默认值，且唤醒仅支持16k采样） |采样率，需要与唤醒资源文件支持的采样率保持一致
-| IN_FILE 		 |String|-| 语音文件路径|
-| WP_WORDS       |JSONArray|~|唤醒词|
-| WAKEUP_STOP	 |-|-|-|取消识别|
+| |WP_WORDS_FILE  |String|-|唤醒词bin文件路径，支持android asset目录（如assets:///wakeUp.bin)|
+| |WP_DAT_FILEPATH（内部参数）|string|-| 唤醒资源所在路径 |
+| |WP_ENGINE_LICENSE_FILE_PATH | string|-| 荐不填写，在联网时会获取自动获取离线正式授权。有特殊原因可用在官网下载临时授权文件，配置此参数，支持android asset目录（如assets:///mylicense.dat)
+| |SAMPLE_RATE 	 | int | 16000（默认值，且唤醒仅支持16k采样） |采样率，需要与唤醒资源文件支持的采样率保持一致
+| |IN_FILE 		 |String|-| 该参数支持设置为：文件系统路径，如：”/sdcard/test/test.pcm”；java资源路径，如：”res:///com/baidu.test/16k_test.pcm”；数据源方法全名，格式如：”#com.test.Factory.create16KInputStream()”（解释：Factory类中存在一个返回InputStream的方法create16kInputStream()），注意：必须以井号开始；方法原型必须为：public static InputStream yourMethod()。 录音文件不要超过3分钟，|
+| |WP_WORDS(内部参数)       |JSONArray|~|唤醒词|
+| |ACCEPT_AUDIO_DATA | boolean |  |  默认关闭。开启后，会有音频回调（CALLBACK_EVENT_WAKEUP_AUDIO），很占资源| 
+| |WAKEUP_STOP	 |-|-|-|取消识别|
 
 ### 输出参数(唤醒)
 |  事件名   					 | 事件参数 |   类型    |    值    |    描述   |
 | -------- 					   | -------- | -------- | -------- | -------- |
 | CALLBACK_EVENT_WAKEUP_STARTED| ~ 	   	  | ~		  | ~		 |引擎开始运行
-| CALLBACK_EVENT_WAKEUP_AUDIO  | ~	      | ~		  | ~		 |PCM音频片段
+| CALLBACK_EVENT_WAKEUP_AUDIO  | ~	      | ~		  | ~		 |PCM音频片段回调，需要输入ACCEPT_AUDIO_DATA参数激活
 | ~							   | data     |byte[]	  | ~		 |PCM音频片段
 | CALLBACK_EVENT_WAKEUP_SUCCESS| ~ 	      | ~		  | ~ 		 |唤醒成功|
 | ~  						   | errorDomain| ~	      | ~ 	     |错误分类   |
 | ~  						   | errorCode| ~ 	      | ~		 |错误码,错误码为0表示唤醒成功，其他则唤醒出错    |
 | ~  						   | errorDesc| ~		  | ~		 |错误描述    |
 | ~							   |word	  | String	  | ~	     |被唤醒的词|
-| CALLBACK_EVENT_WAKEUP_ERROR  | ~		  | ~		  | ~		 |唤醒错误        |
+| CALLBACK_EVENT_WAKEUP_ERROR  | ~		  | ~		  | ~		 |唤醒错误  （与之前的errorCode不为0的区别？？？？）      |
 | CALLBACK_EVENT_WAKEUP_STOPED | ~		  | ~		  | ~		 |唤醒已关闭        |
 
 ### 2.5. 错误分类
@@ -440,7 +440,7 @@ public class EventManagerFactory {
 | ~            | （内部接口）          |11      | 无识别数据     |
 
 
-### 输入事件（上传词条）
+### 输入事件（上传词条）（内部接口）
 | 事件名 		| 事件参数 	| 类型 	  | 值 		| 描述 |
 | -------- 		|  -------- | -------- | -------- | -------- |
 | UPLOADER_START| ~			| ~		   | ~		  | ~		  |
@@ -452,7 +452,7 @@ public class EventManagerFactory {
 
 
 
-### 输出事件（上传词条）
+### 输出事件（上传词条）（内部接口）
 | 事件名                      | 事件参数   | 类型 		| 值 		| 描述 |
 | -------- 					  |  -------- | -------- | -------- | -------- |
 | CALLBACK_EVENT_UPLOAD_FINISH| ~		  | ~		 | ~		|上传词条结束|
