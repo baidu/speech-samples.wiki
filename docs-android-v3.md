@@ -34,7 +34,7 @@
             map.put(SpeechConstant.APP_KEY, your key); // 从语音开放平台取得的key；内部产品使用从语音技术部接口人申请的key。
             map.put(SpeechConstant.SECRET, your secret); // 从语音开放平台取得的secret
             map.put(SpeechConstant.DECODER, 0); // 0:在线 2.离在线融合(在线优先)
-            map.put(SpeechConstant.PID, your pid); // （内部接口）  设置用于在线识别认证的项目编号，请联系百度语音技术部接口人申请
+            map.put(SpeechConstant.PID, your pid); // 设置用于在线识别认证的项目编号，已经开放的PID见“输入事件”一节
             map.put(SpeechConstant.URL, SpeechConstant.URL_NEW); // （内部接口）   已经申请pid的项目需要设置此地址.URL_NEW：https://vse.baidu.com/v2；URL_OLD：https://vse.baidu.com/echo.fcgi;缺省默认值为URL_OLD.
 			map.put(SpeechConstant.DEC_TYPE, decType);	// （内部接口）  标识新老服务协议。1：新协议；0：老协议。DEC_TYPE与URL配对使用，缺省默认值为0.
         }
@@ -181,7 +181,7 @@ public class EventManagerFactory {
 | ~           | SOUND_CANCEL       | int        | 资源ID       	  | 识别取消的提示音     |
 | ~           | IN_FILE            | String     | 文件路径         | 该参数支持设置为：文件系统路径，如：”/sdcard/test/test.pcm”；<br>java资源路径，如：”res:///com/baidu.test/16k_test.pcm”；<br>数据源方法全名，格式如：”#com.test.Factory.create16KInputStream()”（解释：Factory类中存在一个返回InputStream的方法create16kInputStream()），注意：必须以井号开始；方法原型必须为：public static InputStream yourMethod()。 <br>录音文件不要超过3分钟 |
 | ~           | OUT_FILE           | String     | 文件路径         | 保存识别过程产生的录音文件|
-| ~           | LANGUAGE           | String     | ~               | 语种，离线语法功能只支持中文                 |
+| ~           | LANGUAGE           | String     | ~               | 语种，离线语法功能只支持中文，注意设置PID参数之后该值将失效                 |
 | ~           | ~                  | ~          | cmn-Hans-CN     | 中文普通话           |
 | ~           | ~                  | ~          | sichuan-Hans-CN | 中文四川话（离线功能不支持））|
 | ~           | ~                  | ~          | yue-Hans-CN     | 粤语（离线功能不支持）|
@@ -244,11 +244,18 @@ public class EventManagerFactory {
 | ~           | URL （内部接口） 	   | String     | ~               | 用于设置服务器地址 |
 | ~           | ~                  | URL_OLD（内部接口）    | ~   （默认）     | 老服务地址 |
 | ~           | ~                  | URL_NEW（内部接口）    | ~               | 新服务地址 |
-| ~           | PID  	   | int     | ~               |【重要】用于设置产品号 |
-| ~           |  ~    	   | ~       | 1536            | 用于设置产品号 |
-| ~           |  ~    	   | ~       | 1536            | 用于设置产品号 |
-| ~           |  ~    	   | ~       | 1536            | 用于设置产品号 |
-| ~           |  ~    	   | ~       | 1536            | 用于设置产品号 |
+| ~           | PID  	   | int     | ~               | 用于设置解码器类型，一旦设置language参数将失效 |
+| ~           |  ~    	   | ~       | 1536            | 中文搜索模型，不带语义 |
+| ~           |  ~    	   | ~       | 15361            | 中文搜索模型，带语义 |
+| ~           |  ~    	   | ~       | 1537            | 中文输入法模型，不带语义 |
+| ~           |  ~    	   | ~       | 1636            | 粤语搜索模型，不带语义 |
+| ~           |  ~    	   | ~       | 1637            | 粤语输入法模型，不带语义 |
+| ~           |  ~    	   | ~       | 1736            | 英语搜索模型，不带语义 |
+| ~           |  ~    	   | ~       | 1737            | 英文输入法模型，不带语义 |
+| ~           |  ~    	   | ~       | 1836            | 中文四川话搜索模型，不带语义 |
+| ~           |  ~    	   | ~       | 1837            | 中文四川话输入法模型，不带语义 |
+| ~           |  ~    	   | ~       | 1936            | 远场，中文搜索模型，不带语义 |
+| ~           |  ~    	   | ~       | 19361            | 远场，中文输入法模型，带语义 |
 | ~           | DEC_TYPE（内部接口) | int     	| ~               | 用于标识新老服务协议 |
 | ~           | ~             	   | ~     		| 0 (内部接口)     	  | 老服务协议 |
 | ~           | ~             	   | ~     		| 1 （内部接口）	  | 新服务协议 |
