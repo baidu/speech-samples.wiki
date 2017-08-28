@@ -14,7 +14,9 @@ DEMO 中已经集成了 SDK。您可以参考DEMO，集成SDK。集成前，请�
 <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 
 ```
-###　设置APP_ID, APP_KEY, APP_SECRET
+
+### 设置APP_ID, APP_KEY, APP_SECRET
+
 
 ```
 
@@ -42,15 +44,15 @@ DEMO 中已经集成了 SDK。您可以参考DEMO，集成SDK。集成前，请�
 将app/libs/bdasr_V3_20170801_60da871.jar 复制到您的项目的同名目录中。
 			
 ## 复制NDK 架构目录 
-将 app/src/main/jniLibs 下armeabi等5个目录，复制到您的项目的同名目录中。
-如与第三方库集成，至少要保留armeabi目录。如第三方库有7个架构目录，比语音识别SDK多出2个目录 mips和mips64，请将mips和mips64目录删除，剩下5个同名目录合并。
-如第三方库仅有armeabi这一个目录，请将语音识别SDK的额外4个目录如armeabi-v7a删除,合并armeabi目录下的so。 即目录取交集，so文件不可随意更改目录。 
-打包成apk文件，按照zip格式解压出libs目录可以验证。
+1. 将 app/src/main/jniLibs 下armeabi等5个目录，复制到您的项目的同名目录中。
+1. 如与第三方库集成，至少要保留armeabi目录。如第三方库有7个架构目录，比语音识别SDK多出2个目录 mips和mips64，请将mips和mips64目录删除，剩下5个同名目录合并。
+1. 如第三方库仅有armeabi这一个目录，请将语音识别SDK的额外4个目录如armeabi-v7a删除,合并armeabi目录下的so。 即目录取交集，so文件不可随意更改目录。 
+1. 打包成apk文件，按照zip格式解压出libs目录可以验证。
 
 ### build.gradle 文件确认
-根目录下build.gradle确认下gradle的版本。
-app/build.gradle 确认下 applicationId 包名是否与官网申请应用时相一致（离线功能需要）。 demo的包名是"com.baidu.speech.recognizerdemo"。
-确认 compileSdkVersion buildToolsVersion 及 targetSdkVersion
+1. 根目录下build.gradle确认下gradle的版本。
+1. app/build.gradle 确认下 applicationId 包名是否与官网申请应用时相一致（离线功能需要）。 demo的包名是"com.baidu.speech.recognizerdemo"。
+1. 确认 compileSdkVersion buildToolsVersion 及 targetSdkVersion
 
 ### proguard文件
 ```
