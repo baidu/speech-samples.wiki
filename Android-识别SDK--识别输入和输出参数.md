@@ -1,3 +1,4 @@
+## 识别输入
 场景：
 * 在线识别
 * 离线语法
@@ -127,7 +128,7 @@
 |CALLBACK_EVENT_ASR_LONG_SPEECH| ~                     | ~           |                 | 长语音额外的回调，表示长语音识别结束            |
 | CALLBACK_EVENT_ASR_EXIT    | ~                       | ~           |                 | 识别结束，资源释放    |
 | CALLBACK_EVENT_ASR_AUDIO   | (data，offset，length)  | byte[]      |                 | PCM音频片段 回调。必须输入ACCEPT_AUDIO_DATA  参数激活     |
-| CALLBACK_EVENT_ASR_VOLUME  | params                  | json        |                 | 当前音量回调。必须输入ACCEPT_AUDIO_VOLUME参数激活        |
+| CALLBACK_EVENT_ASR_VOLUME  | params                  | json        |                 | 当前音量回调。必须输入ACCEPT_AUDIO_VOLUME参数激活   |
 |    ~                       | params[volume]          | float       |                 | 当前音量              |
 |                            | params[volume-percent]  | int         |                 | 当前音量的相对值（0-100） |
 |CALLBACK_EVENT_ASR_LOADED   |                         |             |                 | 离线模型加载成功回调  |
