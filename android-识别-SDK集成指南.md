@@ -1,7 +1,7 @@
 ## 集成指南
 
 DEMO 中已经集成了 SDK。您可以参考DEMO，集成SDK。集成前，请先测通DEMO，了解调用原理。如果您自己代码过于复杂，可以使用一个helloworld项目了解集成过程，
-本文以ndroid studio 2.3.3作为示例
+本文以Android Studio 2.3.3作为示例
 ## AndroidManifest.xml 文件
 
 ### 设置权限：
