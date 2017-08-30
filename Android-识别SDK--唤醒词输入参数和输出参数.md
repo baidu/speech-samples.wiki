@@ -1,7 +1,7 @@
 ## 输入事件
 | 事件名          | 类型         | 值           | 描述                 |  
 | --------        | --------     | --------    | --------          | 
-| WAKEUP_START    |     json格式的字符串 |  json内的参数见下文“ASR_START 参数”    | 开始识别唤醒词      |
+| WAKEUP_START    |     json格式的字符串 |  json内的参数见下文“WAKEUP_START 参数”    | 开始识别唤醒词      |
 | WAKEUP_STOP     |              |                        | 停止识别唤醒词    |
 
 ## WAKEUP_START 输入事件参数
