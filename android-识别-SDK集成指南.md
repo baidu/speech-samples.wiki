@@ -38,8 +38,8 @@ DEMO 中已经集成了 SDK。您可以参考DEMO，集成SDK。集成前，请�
 ```
 
 ### android 6.0 以上版本权限申请
-以下代码可以在demo中查找，仅为动态申请权限的示例
-···
+以下代码可以在demo中查找
+```
 /**
  * android 6.0 以上需要动态申请权限
  */
@@ -72,7 +72,7 @@ public void onRequestPermissionsResult(int requestCode, String[] permissions, in
     // 此处为android 6.0以上动态授权的回调，用户自行实现。
 }
 
-···          
+```        
             
 ## 复制 bdasr_V3_xxxxxxxx_xxxx.jar 库 
 将app/libs/bdasr_V3_20170801_60da871.jar 复制到您的项目的同名目录中。
