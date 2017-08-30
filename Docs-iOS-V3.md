@@ -474,4 +474,5 @@ BDS_WAKEUP_DISABLE_AUDIO_OPERATION | 屏蔽SDK内部设置AudioSession的Active�
 ------- | -------
 1966081 | 网络意外出错
 1966082 | 网络不可用
+1966085 | 无效的PID
 2031617 | 网络请求超时
