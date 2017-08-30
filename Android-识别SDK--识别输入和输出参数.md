@@ -16,13 +16,13 @@
 - 英语（离线语法及语义不支持）
 
 ### 识别输入事件
-| 事件名      | 事件参数           | 类型       | 值                | 场景           |   常用程度  | 描述                 |
+| 事件名      | 类型       | 值                | 场景           |   常用程度  | 描述                 |
 | --------    |  --------          | --------   | --------          | --------       |----------   | -------------------  |
-| ASR_STOP    | ~                  |            |                   |  全部          |             | 停止录音             |
-| ASR_CANCEL  | ~                  |            |                   |  全部          |             | 取消本次识别         |
-| ASR_START   | ~                  | String(JSON结构的字符串）|  json内的参数见下文“ASR_START 参数”   |  全部          |             | 开始一次识别。 注意不要连续调用ASR_START参数。下次调用需要在CALLBACK_EVENT_ASR_EXIT回调后，或者在ASR_CANCEL输入后。        |
-| ASR_KWS_LOAD_ENGINE  |           | String (JSON结构的字符串）|  json内的参数见下文“ASR_KWS_LOAD_ENGINE 参数”   | ~                 |  离线语法      |  高级     | 加载离线数据模型(注意：在启用离线功能时模型初始化加载一次即可，不用每次识别反复加载)。 输入ASR_KWS_LOAD_ENGINE参数后，需要等待CALLBACK_EVENT_ASR_LOADED事件后才可以输入ASR_START参数|
-| ASR_KWS_UNLOAD_ENGINE|           |            |                   |  离线语法     |  高级      | 卸载离线数据模型(注意：在调用了ASR_KWS_LOAD_ENGINE之后，等引擎空闲，并不再需要识别功能时调用，卸载资源。如果之后需要使用离线功能，需要再次调用ASR_KWS_LOAD_ENGINE)|
+| ASR_STOP    |            |                   |  全部          |             | 停止录音             |
+| ASR_CANCEL  |            |                   |  全部          |             | 取消本次识别         |
+| ASR_START   | String(JSON结构的字符串）|  json内的参数见下文“ASR_START 参数”   |  全部          |             | 开始一次识别。 注意不要连续调用ASR_START参数。下次调用需要在CALLBACK_EVENT_ASR_EXIT回调后，或者在ASR_CANCEL输入后。        |
+| ASR_KWS_LOAD_ENGINE  | String (JSON结构的字符串）|  json内的参数见下文“ASR_KWS_LOAD_ENGINE 参数”   | ~                 |  离线语法      |  高级     | 加载离线数据模型(注意：在启用离线功能时模型初始化加载一次即可，不用每次识别反复加载)。 输入ASR_KWS_LOAD_ENGINE参数后，需要等待CALLBACK_EVENT_ASR_LOADED事件后才可以输入ASR_START参数|
+| ASR_KWS_UNLOAD_ENGINE|   |                   |  离线语法     |  高级      | 卸载离线数据模型(注意：在调用了ASR_KWS_LOAD_ENGINE之后，等引擎空闲，并不再需要识别功能时调用，卸载资源。如果之后需要使用离线功能，需要再次调用ASR_KWS_LOAD_ENGINE)|
 
 ### ASR_START 输入事件参数
 | 事件参数           | 类型       | 值                | 场景           |   常用程度  | 描述                 |
