@@ -17,7 +17,7 @@ SDK 的调用过程可以参见DEMO中的ActivityMiniRecog类
 #### 初始化
 SDK 中，通过工厂创建语音识别的事件管理器。注意识别事件管理器只能维持一个，请勿同时使用多个实例。即创建一个新的识别事件管理器后，之前的那个设置为null。并不再使用。
 ```
-    EventManager asr = EventManagerFactory.create(this, "asr"); // this是Activity或其它Context类
+EventManager asr = EventManagerFactory.create(this, "asr"); // this是Activity或其它Context类
 ```
 
 DEMO中，初始化过程合并到下一步。注意SDK和DEMO调用方式2选1即可。
@@ -27,16 +27,16 @@ DEMO中，初始化过程合并到下一步。注意SDK和DEMO调用方式2选1�
 SDK 中，需要实现EventListener的输出事件回调接口。该类需要处理SDK在识别过程中的回调事件。
 ```
 EventListener yourListener = new EventListener() {
-		@Override
-		public void onEvent(String name, String params, byte[] data, int offset, int length) {
-			if(name.equals(SpeechConstant.CALLBACK_EVENT_ASR_READY)){
-				// 引擎就绪，可以说话，一般在收到此事件后通过UI通知用户可以说话了
-			}
-			if(name.equals(SpeechConstant.CALLBACK_EVENT_ASR_FINISH)){
-				// 识别结束
-			}
-			// ... 支持的输出事件和事件支持的事件参数见“@TODO 加url”一节
+	@Override
+	public void onEvent(String name, String params, byte[] data, int offset, int length) {
+		if(name.equals(SpeechConstant.CALLBACK_EVENT_ASR_READY)){
+			// 引擎就绪，可以说话，一般在收到此事件后通过UI通知用户可以说话了
 		}
+		if(name.equals(SpeechConstant.CALLBACK_EVENT_ASR_FINISH)){
+			// 识别结束
+		}
+		// ... 支持的输出事件和事件支持的事件参数见“@TODO 加url”一节
+	}
 };
 asr.registerListener(yourListener);
 ```
@@ -48,7 +48,7 @@ IRecogListener listener = new MessageStatusRecogListener(handler);
 // 可以传入IRecogListener的实现类，也可以如SDK，传入EventListener实现类
 // 如果传入IRecogListener类，在RecogEventAdapter为您做了大多数的json解析。
 MyRecognizer myRecognizer = new MyRecognizer(this, listener); // this是Activity或其它Context类
-```	 
+```     
 
 #### 向SDK发送开始事件
 开始事件的参数可以参见 @TODO 加url 及 @TODO 加url。
@@ -117,7 +117,7 @@ map.put(SpeechConstant.ASR_OFFLINE_ENGINE_GRAMMER_FILE_PATH, "/sdcard/yourpath/b
 
 // 下面这段可选，用于生成SLOT_DATA参数， 用于动态覆盖ASR_OFFLINE_ENGINE_GRAMMER_FILE_PATH文件的词条部分
 JSONObject  json = new JSONObject();    
-json.put("name", new JSONArray().put("王自强").put("叶问")).put("appname", new JSONArray().put("手百").put("度秘"));		
+json.put("name", new JSONArray().put("王自强").put("叶问")).put("appname", new JSONArray().put("手百").put("度秘"));        
 map.put(SpeechConstant.SLOT_DATA, json.toString());
 // SLOT_DATA 参数添加完毕
 
@@ -125,7 +125,7 @@ asr.send(SpeechConstant.ASR_KWS_LOAD_ENGINE,new JSONObject(map).toString()); // 
  
 // 此处开始你的识别流程
     
-// 	不再需要识别功能后，卸载离线引擎。再次需要识别功能的话，可以重复以上步骤。即依旧需要EventManager初始化之后，识别事件之前加载离线引擎。
+//     不再需要识别功能后，卸载离线引擎。再次需要识别功能的话，可以重复以上步骤。即依旧需要EventManager初始化之后，识别事件之前加载离线引擎。
 asr.send(SpeechConstant.ASR_KWS_LOAD_ENGINE, null, null, 0, 0); 
 ```
 
@@ -138,7 +138,7 @@ map.put(SpeechConstant.ASR_OFFLINE_ENGINE_GRAMMER_FILE_PATH, "/sdcard/yourpath/b
 
 // 下面这段可选，用于生成SLOT_DATA参数， 用于动态覆盖ASR_OFFLINE_ENGINE_GRAMMER_FILE_PATH文件的词条部分
 JSONObject  json = new JSONObject();    
-json.put("name", new JSONArray().put("王自强").put("叶问")).put("appname", new JSONArray().put("手百").put("度秘"));		
+json.put("name", new JSONArray().put("王自强").put("叶问")).put("appname", new JSONArray().put("手百").put("度秘"));        
 map.put(SpeechConstant.SLOT_DATA, json.toString());
 // SLOT_DATA 参数添加完毕
 
@@ -146,7 +146,7 @@ myRecognizer.loadOfflineEngine(map);  // 加载离线引擎，使用离线语法
 
 // 此处开始你的识别流程
 
-// 	不再需要识别功能后，卸载离线引擎。再次需要识别功能的话，可以重复以上步骤, 新建MyRecognizer类即可。
+//     不再需要识别功能后，卸载离线引擎。再次需要识别功能的话，可以重复以上步骤, 新建MyRecognizer类即可。
 myRecognizer.release();
 ```
 
@@ -170,36 +170,36 @@ DEMO中，初始化过程合并到下一步。注意SDK和DEMO调用方式2选1�
 #### 注册用户自己实现的输出事件类
 ```
 EventListener yourListener = new EventListener() {
-		@Override
-		public void onEvent(String name, String params, byte[] data, int offset, int length) {
-			Log.d(TAG, String.format("event: name=%s, params=%s", name, params));
-			 
-			 //唤醒成功
-			 if(name.equals("wp.data")){
-					   try {
-					JSONObject json = new JSONObject(params);
-					int errorCode = json.getInt("errorCode");
-					if(errorCode == 0){
-					   //唤醒成功
-					} else {
-										//唤醒失败
-					}
-				} catch (JSONException e) {
-					e.printStackTrace();
-				}
-			 } else if("wp.exit".equals(name)){
-				 //唤醒已停止
-			 }
-			
-		}
+        @Override
+        public void onEvent(String name, String params, byte[] data, int offset, int length) {
+            Log.d(TAG, String.format("event: name=%s, params=%s", name, params));
+             
+             //唤醒成功
+             if(name.equals("wp.data")){
+                       try {
+                    JSONObject json = new JSONObject(params);
+                    int errorCode = json.getInt("errorCode");
+                    if(errorCode == 0){
+                       //唤醒成功
+                    } else {
+                                        //唤醒失败
+                    }
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+             } else if("wp.exit".equals(name)){
+                 //唤醒已停止
+             }
+            
+        }
 }；
-wp.registerListener(yourListener);	 
+wp.registerListener(yourListener);     
 ```
 DEMO中，以上两步合并为
 ```
 IWakeupListener listener = new SimpleWakeupListener();
 myWakeup = new MyWakeup(this,listener); // this是Activity或其它Context类
-```	 
+```     
 
 #### 向SDK发送开始事件
 开始事件的参数可以参见 @TODO 加url 及 @TODO 加url。
