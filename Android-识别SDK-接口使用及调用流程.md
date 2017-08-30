@@ -94,7 +94,7 @@ SDK中，回调事件在您实现的EventListener中获取。
 OnEvent中， name是输出事件名，params该事件的参数，(data,offset, length) 三者一起组成额外数据。如回调的音频数据，从data[offset] 开始至data[offset + length] 结束，长度为length。
 ```
   public void onEvent(String name, String params, byte[] data, int offset, int length);
-``
+```
 
 DEMO中， 回调事件在您实现的IRecogListener中获取。
 
