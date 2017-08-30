@@ -6,6 +6,7 @@
 
 ## WAKEUP_START 输入事件参数
 | 事件参数         | 类型         | 值          | 常用程度    | 描述                 |  
+| --------        | --------     | --------    | --------   |  --------           | 
 | WP_WORDS_FILE  | String       |             |   常用      | 唤醒词bin文件路径，支持android asset目录（如assets:///wakeUp.bin)|
 | IN_FILE        |String        |             |   高级      | 该参数支持设置为：文件系统路径，如：/sdcard/test/test.pcm；<br>java资源路径，如：res:///com/baidu.test/16k_test.pcm；<br>数据源方法全名，格式如：”#com.test.Factory.create16KInputStream()”（解释：Factory类中存在一个返回InputStream的方法create16kInputStream()），注意：必须以井号开始；方法原型必须为：public static InputStream yourMethod()。 <br>录音文件不要超过3分钟 |
 | ACCEPT_AUDIO_DATA | boolean   |             | 基本不用    | 默认关闭。开启后，会有音频回调（CALLBACK_EVENT_WAKEUP_AUDIO），很占资源 | 
