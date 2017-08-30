@@ -20,29 +20,63 @@ DEMO 中已经集成了 SDK。您可以参考DEMO，集成SDK。集成前，请�
 
 ```
 
-        <meta-data
-            android:name="com.baidu.speech.APP_ID"
-            android:value="9788136" />
-        <meta-data
-            android:name="com.baidu.speech.API_KEY"
-            android:value="0GjQNO5H4pGPf9HyA3AmZEbz" />
-        <meta-data
-            android:name="com.baidu.speech.SECRET_KEY"
-            android:value="db981ef3ec647ba8a09b599ad7447a24" />
+<meta-data
+    android:name="com.baidu.speech.APP_ID"
+    android:value="9788136" />
+<meta-data
+    android:name="com.baidu.speech.API_KEY"
+    android:value="0GjQNO5H4pGPf9HyA3AmZEbz" />
+<meta-data
+    android:name="com.baidu.speech.SECRET_KEY"
+    android:value="db981ef3ec647ba8a09b599ad7447a24" />
 ```
 
 ### 设置识别service
 
 ```
-       <service
-            android:name="com.baidu.speech.VoiceRecognitionService"
-            android:exported="false" />
+<service android:name="com.baidu.speech.VoiceRecognitionService" android:exported="false" />
 ```
-			
-			
+
+### android 6.0 以上版本权限申请
+以下代码可以在demo中查找，仅为动态申请权限的示例
+···
+/**
+ * android 6.0 以上需要动态申请权限
+ */
+private void initPermission() {
+    String permissions[] = {Manifest.permission.RECORD_AUDIO,
+            Manifest.permission.ACCESS_NETWORK_STATE,
+            Manifest.permission.INTERNET,
+            Manifest.permission.READ_PHONE_STATE,
+            Manifest.permission.WRITE_EXTERNAL_STORAGE
+    };
+
+    ArrayList<String> toApplyList = new ArrayList<String>();
+
+    for (String perm :permissions){
+        if (PackageManager.PERMISSION_GRANTED != ContextCompat.checkSelfPermission(this, perm)) {
+            toApplyList.add(perm);
+            //进入到这里代表没有权限.
+
+        }
+    }
+    String tmpList[] = new String[toApplyList.size()];
+    if (!toApplyList.isEmpty()){
+        ActivityCompat.requestPermissions(this, toApplyList.toArray(tmpList), 123);
+    }
+
+}
+
+@Override
+public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+    // 此处为android 6.0以上动态授权的回调，用户自行实现。
+}
+
+···          
+            
 ## 复制 bdasr_V3_xxxxxxxx_xxxx.jar 库 
 将app/libs/bdasr_V3_20170801_60da871.jar 复制到您的项目的同名目录中。
-			
+            
 ## 复制NDK 架构目录 
 1. 将 app/src/main/jniLibs 下armeabi等5个目录，复制到您的项目的同名目录中。
 1. 如与第三方库集成，至少要保留armeabi目录。如第三方库有7个架构目录，比语音识别SDK多出2个目录 mips和mips64，请将mips和mips64目录删除，剩下5个同名目录合并。
