@@ -25,7 +25,7 @@
 | libvad.dnn.so         |     39K  |　
 
 
-## 开发包说明
-开发包下载即可运行，其中DEMO内已经附带了SDK的库。
+## DEMO压缩包说明
+DEMO压缩包下载即可运行，其中DEMO内已经附带了SDK的库。
 * bdasr_V3_xxx_xxx.jar  位于 app/libs 目录下。  
 * armeabi，armeabi-v7a，arm64-v8a，x86，x86_64 5个架构目录位于app\src\main\jniLibs 目录下
