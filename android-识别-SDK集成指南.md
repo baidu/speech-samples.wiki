@@ -80,7 +80,7 @@ public void onRequestPermissionsResult(int requestCode, String[] permissions, in
 ## 复制NDK 架构目录 
 1. 将 app/src/main/jniLibs 下armeabi等5个目录，复制到您的项目的同名目录中。
 1. 如与第三方库集成，至少要保留armeabi目录。如第三方库有7个架构目录，比语音识别SDK多出2个目录 mips和mips64，请将mips和mips64目录删除，剩下5个同名目录合并。
-1. 如第三方库仅有armeabi这一个目录，请将语音识别SDK的额外4个目录如armeabi-v7a删除,合并armeabi目录下的so。 即目录取交集，so文件不可随意更改目录。 
+1. 如第三方库仅有armeabi这一个目录，请将语音识别SDK的额外4个目录如armeabi-v7a删除,合并armeabi目录下的so。 即目录取交集，so文件不可随意更改所属目录。 
 1. 打包成apk文件，按照zip格式解压出libs目录可以验证。
 
 ### build.gradle 文件确认
