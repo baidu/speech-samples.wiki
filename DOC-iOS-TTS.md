@@ -395,5 +395,7 @@ BDS_SYNTHESIZER_PARAM_ENABLE_TIMEOUT_OPTIMIZATION | 超时优化开关
 -7 | 平台错误（ASR/TTS/andriod/iOS/PC）
 -5 | license过期
 -6 | license还有一个月过期
+-8 | license文件不存在或文件长度为0
+-10 | 临时授权文件过期
 
 
