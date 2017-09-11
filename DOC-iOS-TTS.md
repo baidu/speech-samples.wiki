@@ -383,3 +383,17 @@ BDS_SYNTHESIZER_PARAM_ETTS_VOCODER_OPTIM_LEVEL | 合成引擎速度优化等级
 BDS_SYNTHESIZER_PARAM_ONLINE_TTS_THRESHOLD | 在线切离线的网络阈值
 BDS_SYNTHESIZER_PARAM_ENABLE_TIMEOUT_OPTIMIZATION | 超时优化开关
 
+#### 5.2.1 错误码说明
+
+##### 5.2.1.1 初始化合成器返回错误状态:
+
+错误码 | 说明
+------- | -------
+-2 | 包名不匹配
+-3 | 开发者签名或AppCode的不匹配
+-4 | cuid不匹配
+-7 | 平台错误（ASR/TTS/andriod/iOS/PC）
+-5 | license过期
+-6 | license还有一个月过期
+
+
