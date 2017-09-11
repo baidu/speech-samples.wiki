@@ -385,7 +385,7 @@ BDS_SYNTHESIZER_PARAM_ENABLE_TIMEOUT_OPTIMIZATION | 超时优化开关
 
 #### 5.2.1 错误码说明
 
-##### 5.2.1.1 初始化合成器返回错误状态:
+##### 5.2.1.1 license验证错误状态:
 
 错误码 | 说明
 ------- | -------
