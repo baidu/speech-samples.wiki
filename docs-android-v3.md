@@ -177,20 +177,20 @@ public class EventManagerFactory {
 | ~           | SOUND_ERROR        | int        | 资源ID        	  | 识别出错的提示音     |
 | ~           | SOUND_CANCEL       | int        | 资源ID       	  | 识别取消的提示音     |
 | ~           | IN_FILE            | String     | 文件路径         | 该参数支持设置为：文件系统路径，如：”/sdcard/test/test.pcm”；<br>java资源路径，如：”res:///com/baidu.test/16k_test.pcm”；<br>数据源方法全名，格式如：”#com.test.Factory.create16KInputStream()”（解释：Factory类中存在一个返回InputStream的方法create16kInputStream()），注意：必须以井号开始；方法原型必须为：public static InputStream yourMethod()。 <br>录音文件不要超过3分钟 |
-| ~           | OUT_FILE           | String     | 文件路径         | 保存识别过程产生的录音文件|
-| ~           | LANGUAGE           | String     | ~               | 语种，离线语法功能只支持中文，注意设置PID参数之后该值将失效                 |
+| ~           | OUT_FILE           | String     | 文件路径         | 保存识别过程产生的录音文件, 该参数需要开启ACCEPT_AUDIO_DATA后生效|
+| ~           | LANGUAGE           | String     | ~               | 改参数需要由PID设置                 |
 | ~           | ~                  | ~          | cmn-Hans-CN     | 中文普通话           |
 | ~           | ~                  | ~          | sichuan-Hans-CN | 中文四川话（离线功能不支持））|
 | ~           | ~                  | ~          | yue-Hans-CN     | 粤语（离线功能不支持）|
 | ~           | ~                  | ~          | en-GB           | 英语（离线功能不支持） |
-| ~           | NLU                | String     | ~               | 语义解析设置 <br>语义解析设置，在线使用时，会在识别结果的文本基础上同时输出语义解析的结果（改功能需要在官网的应用里设置“语义解析设置”）。无论网络状况，如果设置grammar参数，会优先输出本地语义结果。        |
+| ~           | NLU                | String     | ~               | 本地语义解析设置。必须设置ASR_OFFLINE_ENGINE_GRAMMER_FILE_PATH参数生效，无论网络状况，都可以有本地语义结果。并且本地语义结果会覆盖在线语义结果。本参数不控制在线语义输出，需要在线语义输出见PID参数       |
 | ~           | ~                  |            | enable                |         |
 | ~           | ~                  |            | enable-all               |     临时结果也会做本地语义解析     |
 | ~           | ~                  |            | disable               |         |
 | ~           | VAD                | String     | ~               |语音活动检测         |
 | ~           | ~                  | ~     		| VAD_MFE         | MFE VAD  ，不常用        |
-| ~           | ~                  | ~     		| VAD_MODEL(默认)  | MODEL VAD  ,推荐使用     |
-| ~           | ~                  | ~     		| VAD_DNN         | DNN VAD  ，不常用        |
+| ~           | ~                  | ~     		| VAD_MODEL(默认)  | MODEL VAD  ,默认VAD     |
+| ~           | ~                  | ~     		| VAD_DNN         | DNN VAD  ，新一代推荐使用        |
 | ~           | ~                  | ~          | search（内部接口）  	  | 搜索模式，适合短句输入         |
 | ~           | ~                  | ~          | input（内部接口）        	  | 输入模式，适合短信、微博内容等长句输入      |
 | ~           | ~                  | ~          | VAD_TOUCH           | 点按模式，相当于关闭语音活动检测，适合按住说话松手停止的场景|
@@ -199,7 +199,7 @@ public class EventManagerFactory {
 | ~           | ASR_OFFLINE_ENGINE_GRAMMER_FILE_PATH			  | String     | 文件路径        | 用于支持离线识别的语法文件，离线生效。<br><br>语义解析设置，在线使用时，会在识别结果的文本基础上同时输出语义解析的结果（改功能需要在官网的应用里设置“语义解析设置”）。离线时，如果设置grammar参数，也会输出语义结果。|
 | ~           | ASR_OFFLINE_ENGINE_LICENSE_FILE_PATH  | String    | 文件路径        | 推荐不填写，在联网时会获取自动获取离线正式授权。有特殊原因可用在官网下载临时授权文件，配置此参数。支持android asset目录（如assets:///mylicense.dat) |
 | ~           | SLOT_DATA          | String     | JSON字符串       |离线生效，且与ASR_OFFLINE_ENGINE_GRAMMER_FILE_PATH参数一起使用后生效。用于自定义离线识别，具体格式参见demo|
-| ~           | PROP               | int        | ~               | 垂直领域 ,选择您的领域可略微提高识别率            |
+| ~           | PROP               | int        | ~               | 垂直领域 ,选择您的领域可略微提高识别率，请以实际测试为准。注意选搜索或输入法模型生效        |
 | ~           | ~                  | ~          | 20000           | 输入      |
 | ~           | ~                  | ~          | 10005（默认）    | 热词                  |
 | ~           | ~                  | ~          | 10060           | 地图     |
@@ -229,7 +229,7 @@ public class EventManagerFactory {
 | ~           | CONTACT  (内部接口)| boolean    | ~			      | 是否使用联系人名优化通讯录人名的准确度（需要程序自行调用接口上传）|
 | ~           | ~                  | ~          | true            | 使用联系人名优化通讯录人名的准确度 |
 | ~           | ~                  | ~          | false（默认）    | 不使用联系人名优化通讯录人名的准确度 |
-| ~           | ACCEPT_AUDIO_DATA  | boolean    | ~			      | 是否需要语音音频数据回调|
+| ~           | ACCEPT_AUDIO_DATA  | boolean    | ~			      | 是否需要语音音频数据回调，开启后有CALLBACK_EVENT_ASR_AUDIO事件|
 | ~           | ~                  | ~          | true            | 需要音频数据回调 |
 | ~           | ~                  | ~          | false （默认）   | 不需要音频数据回调|
 | ~           | VAD_ENDPOINT_TIMEOUT| int       | ~			      |  是否开启|
@@ -273,14 +273,13 @@ public class EventManagerFactory {
 | CALLBACK_EVENT_ASR_END     | ~                  | ~          | ~               | 检测到说话结束        |
 | CALLBACK_EVENT_ASR_PARTIAL | ~                  | ~          | ~               | 临时识别结果              |
 | ~           				 | results_recognition| ArrayList<String>| ~         | 解析后的识别结果。如无特殊情况，请取第一个结果      |
-| ~           				 | origin_result      | String(JSON结构的字符串)| ~  	 | 原始的识别结果，语义相关数据将包含在这里。需要设置NLU参数为enable-all|
+| ~           				 | result_type | ArrayList<String>| ~         | partial_result ,临时识别结果;final_result 最终结果，长语音每一句都有一个最终结果;  	nlu_result   语义结果，在final_result后回调。语义结果的内容在(data，offset，length中）、  |
 | CALLBACK_EVENT_ASR_EXIT    | ~                  | ~          | ~               | 识别结束，资源释放            |
 | CALLBACK_EVENT_ASR_FINISH  | ~                  | ~          | ~               | 识别结束(识别正常的结束回调)     | 
 | ~           				 | results_recognition| ArrayList<String>| ~         | 解析后的识别结果      |
-| ~           				 | origin_result      | String(JSON结构的字符串)| ~  	 | 原始的识别结果，语义相关数据将包含在这里|
 | ~           				 | errorDomain        | String     | ~               | 错误分类               |
 | ~           				 | errorCode          | String     | ~               | 错误码                 |
-| ~           				 | errorDesc          | String     | ~               | 错误描述               |
+| ~           				 | desc          | String     | ~               | 错误描述               |
 |CALLBACK_EVENT_ASR_LONG_SPEECH| ~	  | ~ 	   	   | ~    			 | 长语音识别结束			|
 |CALLBACK_EVENT_ASR_CANCEL（内部接口）        | ~	  | ~		   | ~               | 识别已取消(发送事件后会有该回调输出) |
 |CALLBACK_EVENT_ASR_LOADED       | ~	  | ~ 		   | ~               | 离线模型加载成功回调             |
@@ -330,7 +329,7 @@ public class EventManagerFactory {
 
 | 错误领域	  |  描述                |错误码 | 错误描述及可能原因        |
 | --------	  |  --------            | ----- |  --------                 |
-| 1          |网络超时        |       |                           |
+| 1          |网络超时        |       |      出现原因可能为网络已经连接但质量比较差，建议检测网络状态                     |
 | ~           |  （内部接口）                    |1000      | DNS连接超时              |
 | ~           |  （内部接口）                    |1001     | 网络连接超时                |
 | ~           |  （内部接口）                    |1002      | 网络读取超时                  |
@@ -338,7 +337,7 @@ public class EventManagerFactory {
 | ~           |  （内部接口）                    |1004      | 上行网络读取超时                 |
 |~            | （内部接口）                      |1005     |下行网络连接超时   |
 |~            | （内部接口）                      |1006    |下行网络读取超时|
-| 2	      | 网络连接失败 |                            |                           |
+| 2	      | 网络连接失败 |                            |       出现原因可能是网络权限被禁用，或网络确实未连接，需要开启网络或检测无法联网的原因                    |
 | ~            | （内部接口）                     |2000      | 网络连接失败                |
 |~            | （内部接口）                       |2001      | 网络读取失败              |
 |~             | （内部接口）                      |2002     |上行网络连接失败    |
@@ -347,7 +346,7 @@ public class EventManagerFactory {
 |~            | （内部接口）     |2005               |下行网络读取失败|
 |~            | （内部接口）     |2006              |下行数据异常|
 |~             | （内部接口）     |2100             |本地网络不可用|
-| 3	      | 音频错误	 |       |                           |
+| 3	      | 音频错误	 |       |                           |出现原因可能为：未声明录音权限，或 被安全软件限制，或 录音设备被占用，需要开发者检测权限声明。
 | ~            |  （内部接口）                     | 3001     |录音机打开失败         |
 | ~            |  （内部接口）                     | 3002     | 录音机参数错误               |
 | ~            |  （内部接口）                     |3003| 录音机不可用|
@@ -359,26 +358,27 @@ public class EventManagerFactory {
 | ~            |  （内部接口）                     |3100 |VAD异常|
 | ~            |  （内部接口）                     |3101| 用户未说话|
 | ~            |  （内部接口）                     |3102 |用户说话语音太短|
-| 4	      |  协议错误	 |       |                           |
+| 4	      |  协议错误	 |       |                           |出现原因可能是appid和appkey的鉴权失败
 | ~            | （内部接口）                     |4001 |协议参数错误|
 | ~            | （内部接口）                     |4002| 协议过程出错|
 | ~            | （内部接口）                     |4003 |识别出错|
 | ~            | （内部接口）                     |4004 |鉴权错误|
-| 5         | 客户端调用错误 	     |  ~     | ~                          |
+| 5         | 客户端调用错误 	     |  ~     | 一般是开发阶段的调用错误，需要开发者检测调用逻辑或对照文档和demo进行修复。                          |
 | ~            | （内部接口）                     |5001 |无法加载so库|
 | ~            | （内部接口）                     |5002 |识别参数有误|
 | ~            | （内部接口）                     |5003 |获取token失败|
 | ~            | （内部接口）                     |5004 |解析URL失败|
 | ~            | （内部接口）                     |5005 |检测到非https url|
-| 6	      | 超时	     | ~      | ~                          |
+| 6	      | 超时	     | ~      | 语音过长，请配合语音识别的使用场景，如避开嘈杂的环境等                         |
 | ~            | （内部接口）                     |6001 |语音过长 |
-|7             | 没有识别结果       |       ~|     |              |
+|7             | 没有识别结果       |       ~|  信噪比差，请配合语音识别的使用场景，如避开嘈杂的环境等   |              |
 | ~            | （内部接口）                     |7001 |没有匹配的识别结果|
-|8|      引擎忙 |       ~|                    |
+|8|      引擎忙 |       ~|                    |一般是开发阶段的调用错误，出现原因是上一个会话尚未结束，就让SDK开始下一次识别。SDK目前只支持单任务运行，即便创建多个实例，也只能有一个实例处于工作状态
+		8001 	识别引擎繁忙
 | ~            | （内部接口）                     | 8001 | 识别引擎繁忙|
-|9|     缺少权限|       ~|               |                    |
+|9|     缺少权限|       ~|               |              参见demo中的权限设置      |
 | ~            | （内部接口）                     | 9001    |      没有录音权限|
-|10|     其它错误|       ~|                      |        |
+|10|     其它错误|       ~|                      |    出现原因如：使用离线识别但未将EASR.so集成到程序中；离线授权的参数填写不正确；参数设置错误等。    |
 | ~            | （内部接口）                     |10001| 离线引擎异常|
 | ~            | （内部接口）                     |10002| 没有授权文件|
 | ~            | （内部接口）                     |10003| 授权文件不可用|
@@ -416,8 +416,8 @@ public class EventManagerFactory {
 | ~							   | data     |byte[]	  | ~		 |PCM音频片段
 | CALLBACK_EVENT_WAKEUP_SUCCESS| ~ 	      | ~		  | ~ 		 |唤醒成功|
 | ~  						   | errorDomain| ~	      | ~ 	     |错误分类   |
-| ~  						   | errorCode| ~ 	      | ~		 |错误码,错误码为0表示唤醒成功，其他则唤醒出错    |
-| ~  						   | errorDesc| ~		  | ~		 |错误描述    |
+| ~  						   | error| ~ 	      | ~		 |错误码,错误码为0表示唤醒成功，其他则唤醒出错    |
+| ~  						   | desc| ~		  | ~		 |错误描述    |
 | ~							   |word	  | String	  | ~	     |被唤醒的词|
 | CALLBACK_EVENT_WAKEUP_ERROR  | ~		  | ~		  | ~		 |唤醒错误  （与之前的errorCode不为0的区别？？？？）      |
 | CALLBACK_EVENT_WAKEUP_STOPED | ~		  | ~		  | ~		 |唤醒已关闭        |
